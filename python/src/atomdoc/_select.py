@@ -92,30 +92,30 @@ def _jsonpath() -> Any:
 @lru_cache(maxsize=1)
 def _environment() -> Any:
     jp = _jsonpath()
-    from jsonpath_rfc9535 import JSONPathEnvironment
-    from jsonpath_rfc9535.function_extensions import ExpressionType, FilterFunction
+    from jsonpath_rfc9535.functions import NOTHING, Match, Search
 
-    class Deref(FilterFunction):
+    class Deref(jp.FunctionExtension):  # type: ignore[name-defined, misc]
         """``deref(ref, field)``: a field of the node a reference names."""
 
-        arg_types = [ExpressionType.VALUE, ExpressionType.VALUE]
-        return_type = ExpressionType.VALUE
+        arg_types = [jp.VALUE_TYPE, jp.VALUE_TYPE]
+        return_type = jp.VALUE_TYPE
 
         def __call__(self, ref: object, field: object) -> object:
             if not isinstance(ref, str) or not isinstance(field, str):
-                return jp.NOTHING
+                return NOTHING
             lookup = _LOOKUP.get(None)
             target = lookup.get_entry(ref) if lookup is not None else None
             if target is None or field not in target:
-                return jp.NOTHING
+                return NOTHING
             return target[field]
 
-    class Environment(JSONPathEnvironment):
-        def setup_function_extensions(self) -> None:
-            super().setup_function_extensions()
-            self.function_extensions["deref"] = Deref()
-
-    return Environment()
+    env = jp.JSONPathEnvironment()
+    env.functions["deref"] = Deref()
+    # One environment serves every thread (see _LOOKUP), so its regex caches
+    # must be the locking kind, which is not the default.
+    env.functions["match"] = Match(thread_safe=True)
+    env.functions["search"] = Search(thread_safe=True)
+    return env
 
 
 @lru_cache(maxsize=256)
@@ -126,7 +126,10 @@ def _compile(query: str) -> Any:
     try:
         return _environment().compile(query)
     except jp.JSONPathError as exc:
-        raise ValueError(f"not a JSONPath query this document can run: {exc}") from None
+        # str(exc) is a multi-line diagram; keep the message to one line.
+        where = f", at character {exc.token[1]}" if isinstance(exc, jp.DetailedJSONPathError) else ""
+        raise ValueError(
+            f"not a JSONPath query this document can run: {exc.args[0]}{where}") from None
 
 
 def _entry(n: AtomNode) -> dict[str, Any]:
