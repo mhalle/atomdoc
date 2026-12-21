@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- `import atomdoc` works without the `server` extra. It raised
+  `ImportError` on a plain `pip install atomdoc`, because the WebSocket
+  transport imported `websockets` when the package loaded. Now only
+  constructing a `WebSocketTransport` needs it, with the same message.
+
 ## [0.8.0] - 2026-09-19
 
 Finding things in a document, and a way for a model to change them.
