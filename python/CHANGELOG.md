@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Queries work with `jsonpath-rfc9535` 2.x, whose function-extension API
+  changed; a fresh install of 0.8.0 resolved to it and every `select`,
+  `locate` and path edit raised `ModuleNotFoundError`. The requirement is
+  now `>=2.2,<3`. Results are unchanged; the wording of errors for
+  malformed queries differs.
+
 ## [0.8.0] - 2026-09-19
 
 Finding things in a document, and a way for a model to change them.
