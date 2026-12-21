@@ -11,6 +11,10 @@ All notable changes to this project will be documented in this file.
   `locate` and path edit raised `ModuleNotFoundError`. The requirement is
   now `>=2.2,<3`. Results are unchanged; the wording of errors for
   malformed queries differs.
+- `import atomdoc` works without the `server` extra. It raised
+  `ImportError` on a plain `pip install atomdoc`, because the WebSocket
+  transport imported `websockets` when the package loaded. Now only
+  constructing a `WebSocketTransport` needs it, with the same message.
 
 ## [0.8.0] - 2026-09-19
 
