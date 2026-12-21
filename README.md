@@ -10,11 +10,14 @@ joining and every commit after then cost the size of the view.
 
 | Directory | Package | Docs |
 |---|---|---|
-| `python/` | `atomdoc` on PyPI | [README](python/README.md), [CHANGELOG](python/CHANGELOG.md) |
-| `typescript/` | `atomdoc-ts` on npm | [README](typescript/README.md), [CHANGELOG](typescript/CHANGELOG.md) |
+| `python/` | `atomdoc` | [README](python/README.md), [CHANGELOG](python/CHANGELOG.md) |
+| `typescript/` | `atomdoc-ts` | [README](typescript/README.md), [CHANGELOG](typescript/CHANGELOG.md) |
+
+Neither package is on PyPI or npm yet: each README says how to install
+from this repository.
 
 The two packages are versioned together: a release tags the repository
-once (`vX.Y.Z`) and publishes both. Tags from before the repositories were
+once (`vX.Y.Z`) for both. Tags from before the repositories were
 joined are kept as `vX.Y.Z` (Python) and `ts-vX.Y.Z` (TypeScript).
 
 ## Development
@@ -37,5 +40,4 @@ Both packages carry the same version. To release:
    (then `npm install --package-lock-only` under `typescript/`), and turn
    each package's Unreleased changelog section into a dated one.
 2. Commit, tag `vX.Y.Z`, push `master` and the tag. CI runs both suites.
-3. Publish: `uv build && uv publish` under `python/`; `npm publish`
-   under `typescript/`.
+   The tag is the release: people install from GitHub.

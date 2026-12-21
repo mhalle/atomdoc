@@ -25,4 +25,4 @@ def test_the_package_imports_and_runs():
 def test_the_transport_says_what_to_install():
     result = _run_without_websockets("from atomdoc import WebSocketTransport; WebSocketTransport()")
     assert result.returncode != 0
-    assert "pip install atomdoc[server]" in result.stderr
+    assert "pip install 'websockets>=13.0'" in result.stderr

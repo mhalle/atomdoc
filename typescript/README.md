@@ -13,9 +13,18 @@ Both use the same `NodeStore` for reactivity. UI code (React hooks, Solid signal
 
 ## Install
 
+atomdoc-ts is not on npm. Build it from a clone of the repository, then
+install that directory in your project:
+
 ```bash
-npm install atomdoc-ts
+git clone https://github.com/mhalle/atomdoc
+(cd atomdoc/typescript && npm ci && npm run build)
+
+# in your project
+npm install /path/to/atomdoc/typescript
 ```
+
+To use a release, check out its tag (`git checkout v0.8.1`) before building.
 
 ## Quick Start
 

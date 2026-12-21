@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.1
+
+No code changes. Released in step with atomdoc 0.8.1, which fixes
+installing the Python package. The README's install instructions use
+GitHub: atomdoc-ts is not on npm.
+
 ## 0.8.0
 
 No changes. Released in step with atomdoc 0.8.0, whose additions —

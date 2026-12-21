@@ -25,7 +25,7 @@ def _serve() -> Any:
     except ImportError as exc:
         raise ImportError(
             "The websockets package is required for WebSocketTransport. "
-            "Install it with: pip install atomdoc[server]"
+            "Install it with: pip install 'websockets>=13.0'"
         ) from exc
     return serve
 

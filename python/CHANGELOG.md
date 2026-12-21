@@ -2,7 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.8.1] - 2026-12-21
+
+Install fixes.
 
 ### Fixed
 
@@ -14,7 +16,11 @@ All notable changes to this project will be documented in this file.
 - `import atomdoc` works without the `server` extra. It raised
   `ImportError` on a plain `pip install atomdoc`, because the WebSocket
   transport imported `websockets` when the package loaded. Now only
-  constructing a `WebSocketTransport` needs it, with the same message.
+  constructing a `WebSocketTransport` needs it, and its error says how to install it.
+
+### Changed
+
+- The install instructions use GitHub: atomdoc is not on PyPI.
 
 ## [0.8.0] - 2026-09-19
 
