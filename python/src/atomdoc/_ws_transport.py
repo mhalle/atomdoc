@@ -5,22 +5,29 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Awaitable, Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from ._transport import ClientConnection, Transport
 
-try:
-    from websockets.asyncio.server import ServerConnection, serve
-except ImportError as exc:
-    raise ImportError(
-        "The websockets package is required for WebSocketTransport. "
-        "Install it with: pip install atomdoc[server]"
-    ) from exc
-
+if TYPE_CHECKING:
+    from websockets.asyncio.server import ServerConnection
 
 logger = logging.getLogger(__name__)
+
+
+def _serve() -> Any:
+    """``websockets``' ``serve``, imported on use: the package comes with the
+    ``server`` extra, and ``import atomdoc`` must work without it."""
+    try:
+        from websockets.asyncio.server import serve
+    except ImportError as exc:
+        raise ImportError(
+            "The websockets package is required for WebSocketTransport. "
+            "Install it with: pip install 'websockets>=13.0'"
+        ) from exc
+    return serve
 
 
 class WebSocketClient(ClientConnection):
@@ -59,6 +66,7 @@ class WebSocketTransport(Transport):
     """
 
     def __init__(self, host: str = "localhost", port: int = 8765) -> None:
+        self._serve = _serve()  # fail here, not when the server starts
         self._host = host
         self._port = port
         self._server: Any = None
@@ -99,7 +107,7 @@ class WebSocketTransport(Transport):
             finally:
                 await on_disconnect(client)
 
-        self._server = await serve(handler, self._host, self._port)
+        self._server = await self._serve(handler, self._host, self._port)
 
     async def stop(self) -> None:
         if self._server is not None:

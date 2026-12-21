@@ -52,11 +52,19 @@ separately.
 
 Python 3.12+ and Pydantic 2.
 
+AtomDoc is not on PyPI; install it from GitHub:
+
+```bash
+pip install "atomdoc @ git+https://github.com/mhalle/atomdoc#subdirectory=python"
+```
+
 For the server protocol layer, install with the `server` extra:
 
 ```bash
-pip install atomdoc[server]
+pip install "atomdoc[server] @ git+https://github.com/mhalle/atomdoc#subdirectory=python"
 ```
+
+To pin a release, put its tag before the `#`: `.../atomdoc@v0.8.1#subdirectory=python`.
 
 ## Quick start
 

@@ -369,3 +369,22 @@ def test_locate_and_select_agree_on_nodes(doc):
     q = "$..tasks[?@.status != 'done']"
     assert [loc.node for loc in doc.locate(q)] == doc.select(q)
     assert all(loc.kind == "node" for loc in doc.locate(q))
+
+
+def test_a_malformed_query_says_where_on_one_line():
+    doc = Doc(_Leaf())
+    with pytest.raises(ValueError, match=r"unknown function 'nope', at character \d+$"):
+        doc.select("$[?nope(@)]")
+
+
+def test_regex_caches_are_safe_across_threads():
+    from atomdoc._select import _environment
+
+    functions = _environment().functions
+    for name in ("match", "search"):
+        assert type(functions[name].cache).__name__ == "ThreadSafeLRUCache"
+
+
+@node
+class _Leaf:
+    name: str = ""

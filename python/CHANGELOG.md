@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.1] - 2026-12-21
+
+Install fixes.
+
+### Fixed
+
+- Queries work with `jsonpath-rfc9535` 2.x, whose function-extension API
+  changed; a fresh install of 0.8.0 resolved to it and every `select`,
+  `locate` and path edit raised `ModuleNotFoundError`. The requirement is
+  now `>=2.2,<3`. Results are unchanged; the wording of errors for
+  malformed queries differs.
+- `import atomdoc` works without the `server` extra. It raised
+  `ImportError` on a plain `pip install atomdoc`, because the WebSocket
+  transport imported `websockets` when the package loaded. Now only
+  constructing a `WebSocketTransport` needs it, and its error says how to install it.
+
+### Changed
+
+- The install instructions use GitHub: atomdoc is not on PyPI.
+
 ## [0.8.0] - 2026-09-19
 
 Finding things in a document, and a way for a model to change them.
